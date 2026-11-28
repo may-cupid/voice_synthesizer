@@ -398,8 +398,15 @@ class VoiceSynthGUI:
             "To enable tremolo, make sure the button is displaying \"Disable Tremolo\". Tremolo refers to the amplitude modulation<br> " \
             "that naturally occurs in a speech sound, also described as trembling. This helps the voice sound a bit more natural and is used to add intense emotion in singing.<br> " \
             "\"Tremolo Rate\" refers to the amount of tremolo, so a high tremolo rate will give a shakier voice. \"Tremolo Depth\" refers to<br> " \
-            "how much the tremolo deviates from the original pitch."
-
+            "how much the tremolo deviates from the original pitch.<br><br>"
+            "<b>Player Window</b><br>" \
+            "Click on the Play button to loop the synthesized sound. To the right of the player controls, there are graphs of the synthesized sound. <br>" \
+            "<b>Time domain</b><br>" \
+            "The graph of the time domain shows the changes in the sound wave over time. The graph displays the time from 0 to 0.2 seconds.<br>" \
+            "<b>Spectrogram</b><br>" \
+            "Another graph that shows the change in the magnitude of a frequency over time." \
+            "<b>Spectral envelope</b><br>" \
+            "Graph in the frequency domain that shows how much of a a frequency makes up a signal."
         )
 
         pygame_gui.elements.UITextBox(
@@ -466,7 +473,7 @@ class VoiceSynthGUI:
         plotter.build_player_window_contents(self.manager, self.player_window, graph_data, synthesizer.SAMPLE_RATE, play_audio, stop_audio, close_player)
 
         status_label = pygame_gui.elements.UILabel(
-            relative_rect=Rect((20, 50), (500, 30)),
+            relative_rect=Rect((20, 440), (150, 30)),
             text="Stopped",
             manager=self.manager,
             container=player_window,

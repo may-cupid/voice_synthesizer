@@ -16,6 +16,7 @@ from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 
 import numpy as np
+import parselmouth
 import pygame
 import pygame_gui
 from pygame import Rect
@@ -68,21 +69,31 @@ def plot_time_domain(samples, sample_rate, size):
 
 
 def plot_spectrogram(samples, sample_rate, size):
-    n = int(WINDOW_SECONDS * sample_rate)
-    nfft = 256
-    segment = samples[:n]
-    if len(segment) < nfft:  # specgram needs at least NFFT samples
-        segment = np.pad(segment, (0, nfft - len(segment)))
-
-    fig, ax = _new_figure(size)
-    ax.specgram(
-        segment, NFFT=nfft, Fs=sample_rate, noverlap=nfft * 3 // 4, cmap="magma"
+    n = int(1 * sample_rate)
+    segment = np.ascontiguousarray(samples[:n])
+    dynamic_range = 70  # dB shown below the loudest point
+ 
+    # Praat spectrogram; maximum_frequency = Nyquist so the y axis is as large as possible
+    sound = parselmouth.Sound(segment, sampling_frequency=sample_rate)
+    spectrogram = sound.to_spectrogram(
+        window_length=0.005, maximum_frequency=sample_rate / 2
     )
-    ax.set_xlim(0.01, WINDOW_SECONDS)
-    ax.set_ylim(0, sample_rate / 2)  # full frequency range up to Nyquist
+    sg_db = 10 * np.log10(np.maximum(spectrogram.values, 1e-20))
+ 
+    fig, ax = _new_figure(size)
+    ax.pcolormesh(
+        spectrogram.x_grid(),
+        spectrogram.y_grid(),
+        sg_db,
+        vmin=sg_db.max() - dynamic_range,
+        cmap="afmhot",
+        shading="auto",
+    )
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, sample_rate / 2)
     ax.set_xlabel("Time [s]")
     ax.set_ylabel("Frequency [Hz]")
-    ax.set_title("Spectrogram (0 - 0.20 s)")
+    ax.set_title("Spectrogram (Praat, 0 - 1 s)")
     return _fig_to_surface(fig)
 
 
@@ -92,23 +103,28 @@ def plot_spectral_envelope(samples, sample_rate, size, lifter=60):
     spectrum = np.abs(np.fft.rfft(samples * np.hanning(n))) + 1e-12
     log_spec = 20 * np.log10(spectrum)
     freqs = np.fft.rfftfreq(n, 1 / sample_rate)
-
-    # cepstral smoothing: keep only the low quefrencies -> smooth envelope
-    cepstrum = np.fft.irfft(log_spec)
-    cepstrum[lifter:-lifter] = 0
-    envelope = np.fft.rfft(cepstrum).real
-
+ 
+    # strongest bin per band
+    edges = np.linspace(0, len(log_spec), 200 + 1).astype(int)
+    heights, centers = [], []
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        if hi > lo:
+            heights.append(log_spec[lo:hi].max())
+            centers.append(freqs[(lo + hi - 1) // 2])
+    heights = np.array(heights)
+    centers = np.array(centers)
+ 
+    top = float(heights.max())
+    floor = top - 100
+ 
     fig, ax = _new_figure(size)
-    ax.plot(freqs, log_spec, color="0.7", linewidth=0.6, label="Spectrum")
-    ax.plot(freqs, envelope, color="C3", linewidth=1.8, label="Spectral envelope")
+    ax.vlines(centers, floor, np.maximum(heights, floor), color="C3", linewidth=1.5)
     ax.set_xlim(0, sample_rate / 2)
-    top = float(np.max(log_spec))
-    ax.set_ylim(top - 100, top + 5)
+    ax.set_ylim(floor, top + 5)
     ax.set_xlabel("Frequency [Hz]")
     ax.set_ylabel("Magnitude [dB]")
     ax.set_title("Spectral envelope")
     ax.grid(True, alpha=0.3)
-    ax.legend(loc="upper right")
     return _fig_to_surface(fig)
 
 
