@@ -8,15 +8,18 @@ Layout inside player_window:
 Assumes you have the played sound as a numpy array `samples` (mono or stereo)
 and its `sample_rate` in Hz.
 """
+import sys
+sys.dont_write_bytecode = True
 
 import matplotlib
-
 matplotlib.use("Agg")  # render off-screen; pygame displays the result
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 
 import numpy as np
+
 import parselmouth
+
 import pygame
 import pygame_gui
 from pygame import Rect
