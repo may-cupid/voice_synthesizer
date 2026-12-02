@@ -439,7 +439,9 @@ class VoiceSynthGUI:
 
         def generate_audio_array():
             data = synthesizer.generate_speech(self.params.synth_kwargs())
-
+            import soundfile as sf
+            name ="output_test2.wav"
+            sf.write(name, data, synthesizer.SAMPLE_RATE)
 
             return data
 

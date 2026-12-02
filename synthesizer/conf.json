@@ -15,10 +15,10 @@
     ]
   },
   "effects": {
-    "tremolo_enabled": false,
+    "tremolo_enabled": true,
     "tremolo_rate": 2.422680412371134,
     "tremolo_depth": 37.11340206185567,
-    "gain": 0.9484536082474226,
-    "noise_level": 0.788659793814433
+    "gain": 1.079896907216495,
+    "noise_level": 0.38144329896907214
   }
 }
