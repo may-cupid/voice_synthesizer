@@ -102,5 +102,6 @@ def generate_speech(synth_kwargs : dict):
     if noise == 0:
         pass
     else:
-        speech_sound_file = np.add(speech_sound_file, (noise * np.random.normal(0,1)))
+        noise_array = np.array([noise]) * np.random.normal(0,1)
+        speech_sound_file = np.convolve(speech_sound_file, noise_array)
     return speech_sound_file
