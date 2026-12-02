@@ -96,7 +96,7 @@ def plot_spectrogram(samples, sample_rate, size):
     ax.set_ylim(0, sample_rate / 2)
     ax.set_xlabel("Time [s]")
     ax.set_ylabel("Frequency [Hz]")
-    ax.set_title("Spectrogram (Praat, 0 - 1 s)")
+    ax.set_title("Spectrogram (0 - 1 s)")
     return _fig_to_surface(fig)
 
 
