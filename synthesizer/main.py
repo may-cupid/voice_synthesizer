@@ -27,13 +27,7 @@ SCREEN_HEIGHT = 700
 
 class VoiceSynthGUI:
     def __init__(self):
-        # NOTE: pygame.mixer is intentionally NOT initialized here.
-        # All audio playback in this app goes through `sounddevice` (sd.play),
-        # not pygame.mixer. Initializing pygame.mixer as well makes SDL grab
-        # the system audio device, which on most systems then blocks/conflicts
-        # with sounddevice (PortAudio) trying to open the same device.
-        # pygame.init() still initializes everything else the GUI needs
-        # (display, font, events).
+        
         pygame.init()
 
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -439,9 +433,6 @@ class VoiceSynthGUI:
 
         def generate_audio_array():
             data = synthesizer.generate_speech(self.params.synth_kwargs())
-            import soundfile as sf
-            name ="output_test2.wav"
-            sf.write(name, data, synthesizer.SAMPLE_RATE)
 
             return data
 

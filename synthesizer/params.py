@@ -67,13 +67,7 @@ class FormantController:
     Usage:
         fc = FormantController()
         fc.load_preset("male", "A")
-        print(fc.formant_list, fc.band_list)
 
-        fc.set_custom(formant_list=[700, 1200, 2500], band_list=[80, 100, 150])
-        print(fc.formant_list, fc.band_list)
-
-        fc.save_custom_preset("myvoice_A", formant_list=[700, 1200, 2500], band_list=[80, 100, 150])
-        fc.load_custom_preset("myvoice_A")
     """
 
     def __init__(self, gender, vowel):
@@ -212,15 +206,6 @@ def merge_recursive(base, patch):
 def replace_field(data, key, new_value):
     """Set data[key] = new_value, deep-merging if both sides are dicts."""
     return merge_recursive(data, {key: new_value})
-
-
-"""def load_settings():
-    "loads settings from json file, returns dict"
-    try:
-        with SETTINGS_FILE.open("r", encoding="utf-8") as f:
-            return json.load(f)
-    except (FileNotFoundError, json.JSONDecodeError):
-        return DEFAULT_SETTINGS"""
 
 
 def _write(data):
