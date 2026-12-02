@@ -1,25 +1,24 @@
 {
-  "f0": 350.0,
-  "gender": "male",
+  "f0": 240.0,
+  "gender": "female",
   "vowel": {
-    "name": "U",
+    "name": "A",
     "formant_list": [
-      250,
-      595,
-      2240
+      800.0,
+      1150.0,
+      2900.0
     ],
     "band_list": [
-      50,
-      80,
-      140
+      80.0,
+      90.0,
+      120.0
     ]
   },
   "effects": {
     "tremolo_enabled": true,
-    "tremolo_rate": 5.876288659793815,
-    "tremolo_depth": 55.154639175257735,
+    "tremolo_rate": 2.422680412371134,
+    "tremolo_depth": 37.11340206185567,
     "gain": 0.9484536082474226,
-    "noise_level": 0.05154639175257732,
-    "formant_shift": 0.5
+    "noise_level": 0.36597938144329895
   }
 }

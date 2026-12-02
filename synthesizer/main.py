@@ -439,8 +439,9 @@ class VoiceSynthGUI:
 
         def generate_audio_array():
             data = synthesizer.generate_speech(self.params.synth_kwargs())
-            # Apply live player volume on top of the saved effects gain.
-            return data #* self.volume
+
+
+            return data
 
         def play_audio(*_):
             status_label.set_text("Generating audio...")
