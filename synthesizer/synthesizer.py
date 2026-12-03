@@ -4,11 +4,7 @@ sys.dont_write_bytecode = True
 import numpy as np
 from scipy import signal
 
-from params import DEFAULT_EFFECTS, DEFAULT_SETTINGS
-
-
-import sounddevice as sd
-import time
+from params import DEFAULT_EFFECTS
 
 
 
@@ -102,6 +98,6 @@ def generate_speech(synth_kwargs : dict):
     if noise == 0:
         pass
     else:
-        noise_array = np.array([noise]) * np.random.normal(0,1)
-        speech_sound_file = np.convolve(speech_sound_file, noise_array)
+        noise_array = np.random.normal(0, noise, size = speech_sound_file.shape)
+        speech_sound_file = np.add(speech_sound_file, noise_array)
     return speech_sound_file

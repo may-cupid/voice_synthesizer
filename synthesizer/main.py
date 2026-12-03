@@ -318,7 +318,7 @@ class VoiceSynthGUI:
         )
 
         gain_slider = build_slider("Gain", 40, effects.get("gain", 1.0), 0.5, 2.0,)
-        noise_slider = build_slider("Noise", 80, effects.get("noise_level", 0.0), 0.0, 1.0)
+        noise_slider = build_slider("Noise", 80, effects.get("noise_level", 0.0), 0.0, 0.1)
         rate_slider = build_slider("Tremolo Rate", 190, effects.get("tremolo_rate", 5.0), 0.0, 10.0)
         depth_slider = build_slider("Tremolo Depth", 230, effects.get("tremolo_depth", 12.0), 0.0, 100.0)
 
